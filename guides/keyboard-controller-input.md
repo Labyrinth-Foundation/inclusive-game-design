@@ -66,6 +66,23 @@ Using only the keyboard or controller:
 
 If you have to reach for the pointer once, you found an input dependency.
 
+## Test scanning input
+
+A game that automatically scans choices can make gameplay accessible through a single input while still requiring a mouse to configure it.
+
+Using the [one-switch example](https://www.playdrop.ai/create/learn/make-a-game-with-one-switch#playtest):
+
+1. Focus the game without a pointer and check that Space selects the currently highlighted door.
+2. Before the first timed choice, try changing the selection window without a pointer. In this example, selecting the slower window requires one.
+3. Miss a selection deliberately. Check the feedback and recovery behavior. Here, a cross appears and scanning restarts at the first door.
+4. Make a correct selection at the default speed. Here, the next round automatically changes the selection window from 1.5 to 2.5 seconds.
+
+Test gameplay and adjustment separately. The timing values and recovery behavior are specific to this example, not general accessibility requirements.
+
+For alternatives to precise timing, see the [Game Accessibility Guidelines](https://gameaccessibilityguidelines.com/do-not-make-precise-timing-essential-to-gameplay-offer-alternatives-actions-that-can-be-carried-out-while-paused-or-a-skip-mechanism/).
+
+[Contributed by PlayDrop Team](https://github.com/Labyrinth-Foundation/inclusive-game-design/issues/9), who built the example with Claude Sonnet 5.5 and report testing keyboard input in Chromium while signed out. Switch hardware and standards conformance were outside the scope of their testing.
+
 ## Test both digital and analog paths
 
 Controller support should not mean testing only a thumb stick. If a game provides D-pad navigation, test it independently. If gameplay requires analog movement, consider whether a digital or simplified alternative is possible without changing an essential mechanic.
