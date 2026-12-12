@@ -54,6 +54,28 @@ Using keyboard or controller navigation, move through every menu in order.
 
 Watch for invisible focus, surprising jumps, traps, focus that disappears when content changes, and dialogs that return focus somewhere unexpected.
 
+## Controller-only menus
+
+For a game that claims controller support, put the pointer aside and run the whole menu path with the controller only. Work through the steps below in order and note the result of each.
+
+**First focus.** Launch the game and look at the screen before pressing anything. Pass: a visible focus indicator identifies a sensible selectable item. Fail: focus is invisible, offscreen, or hidden behind art.
+
+**Direction.** Move through the menu in each direction. Pass: focus follows the layout you can see and stays where you expect. Fail: focus moves unpredictably, skips a reachable enabled control, or wraps in a way that loses your place.
+
+**Disabled controls.** Find an option that is unavailable or greyed out. Pass: focus skips it, or it is clearly marked as unavailable. Fail: focus stops on it and nothing happens with no explanation.
+
+**Dialogs and overlays.** Open a modal settings panel, confirmation, or overlay. Pass: focus moves into it and cannot activate background controls while the modal is open. Fail: focus remains behind the overlay, so you change controls you cannot see.
+
+**Closing.** Close that dialog. Pass: focus returns to the opener, or a sensible alternative if that control no longer exists. Fail: focus unexpectedly jumps away or disappears.
+
+**Back and cancel.** Press back or cancel repeatedly from a submenu. Pass: each press closes the current layer or returns to the expected previous menu; exit is deliberate. Fail: back traps you, unexpectedly quits the game, or discards settings without warning.
+
+**Recovery.** Trigger an interruption such as a pause screen or system overlay, then return to the menu. Pass: focus is visible again and on a sensible item. Fail: focus is lost and you have to search for it.
+
+**In and out.** Start gameplay, then return to the main menu or platform dashboard without the pointer. Pass: both directions complete. Fail: any step needs a pointer.
+
+Record the controller type, platform, and game version you used, and for each failing step write what you pressed and what happened on screen.
+
 ## Record what failed
 
 A useful accessibility test ends with specific observations:
